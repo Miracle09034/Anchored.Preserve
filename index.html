@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5">
+  <title>ANCHORED — God's Word to Me</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===== SPLASH (shown while auth resolves) ===== -->
+<div class="splash" id="splashScreen">
+  <div class="splash-inner">
+    <div class="splash-mark"></div>
+    <div class="splash-wordmark">Anchored</div>
+  </div>
+</div>
+
+<div class="onboarding" id="onboardingScreen" hidden>
+  <div class="onboarding-sheet">
+    <div class="onboarding-handle"></div>
+    <button class="onboarding-close" id="onboardingClose" type="button" aria-label="Close">✕</button>
+
+  <div class="onboarding-track" id="onboardingTrack">
+
+    <!-- Slide 1 -->
+    <section class="onboarding-slide" data-slide="0">
+<div class="onboarding-icon" aria-hidden="true">
+  <img src="icons/safe-guard.png" alt="" />
+</div>
+      <h1 class="onboarding-title">Securely preserve what you receive from God</h1>
+      <p class="onboarding-message">Your preservations would be Secured & Private. Come back to them anytime.</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="onboarding-slide" data-slide="1">
+<div class="onboarding-icon" aria-hidden="true">
+  <img src="icons/calm.png" alt="" />
+</div>
+      <h1 class="onboarding-title">Retrieval simplicity</h1>
+      <p class="onboarding-message">No complexities to retrieve what you have preserved.</p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="onboarding-slide" data-slide="2">
+<div class="onboarding-icon" aria-hidden="true">
+  <img src="icons/focus.png" alt="" />
+</div>
+      <h1 class="onboarding-title">Focused</h1>
+      <p class="onboarding-message">Zero noise. Just you and what you have kept in view</p>
+    </section>
+
+  </div>
+
+  <div class="onboarding-footer">
+    <div class="onboarding-dots" id="onboardingDots" aria-hidden="true">
+      <span class="dot is-active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <button class="onboarding-next" id="onboardingNext" type="button">Next</button>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ===== SIGN-IN (shown when no user is signed in) ===== -->
+<div class="signin" id="signInScreen" hidden>
+  <div class="signin-inner">
+    <div class="signin-mark"></div>
+    <h1 class="signin-title">Anchored</h1>
+    <p class="signin-tagline">Preserve what you have received from God.</p>
+
+    <div class="signin-action">
+      <button class="signin-google" id="signInGoogleBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.08-1.92 3.27-4.74 3.27-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.05l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+        </svg>
+        <span class="signin-google-label">Continue with Google</span>
+      </button>
+
+      <div class="signin-error" id="signInError" hidden></div>
+    </div>
+
+    <p class="signin-reassure">
+      Your preservations are yours.<br>
+      Always private to your account.
+    </p>
+
+    <p class="signin-legal">
+      By continuing, you agree to our Terms and Privacy Policy.
+    </p>
+  </div>
+</div>
+
+<!-- ===== APP SHELL (hidden until signed in) ===== -->
+<div class="app" id="appShell" hidden>
+
+<header class="appbar">
+  <button class="brand" onclick="goToList()">
+    <span class="mark"></span><span>God's Word to Me</span>
+  </button>
+  <div class="appbar-actions">
+    <button class="appbar-backup" id="backupBtn" aria-label="Back up reflections" title="Back up reflections">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12"/>
+        <path d="M7 10l5 5 5-5"/>
+        <path d="M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+      </svg>
+      <span class="backup-badge" id="backupBadge" hidden>0</span>
+    </button>
+    <button class="appbar-menu-btn" id="appbarMenuBtn" aria-label="More options" aria-haspopup="true" aria-expanded="false">
+      <span class="dots"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+</header>
+
+<main>
+  <!-- ...rest... -->
+<!-- ===== VIEW 1: QUESTION LIST ===== -->
+<section id="threadListView" hidden>
+<div class="thread-list-head">
+  <div class="thread-list-title" id="threadListTitle">
+    <span class="dot"></span><span>Preserved</span>
+  </div>
+  
+  
+
+  <div class="thread-search-row" id="threadSearchRow" hidden>
+    <button class="thread-search-trigger" id="threadSearchTrigger" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="M16 16l4.5 4.5"/>
+      </svg>
+    </button>
+    <input type="text" class="thread-search-input" id="threadSearchInput"
+      placeholder="Search questions…" autocomplete="off" spellcheck="false">
+    <button class="thread-search-cancel" id="threadSearchCancel" aria-label="Close search">✕</button>
+  </div>
+
+<div class="thread-list-actions" id="threadListActions">
+  <button class="tl-action" id="searchBtn" aria-label="Search questions" title="Search">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="M16 16l4.5 4.5"/>
+    </svg>
+  </button>
+  <div class="category-wrap">
+    <button class="tl-action" id="categoryBtn" aria-label="Filter by category" title="Categories">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M7 12h10M10 17h4"/>
+      </svg>
+    </button>
+    <div class="category-menu" id="categoryMenu" role="menu"></div>
+  </div>
+</div>
+</div>
+
+  <div class="pinned-sticky" id="pinnedSticky" hidden>
+    <svg class="pinned-sticky-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 4h6v6l3 5H6l3-5V4z"/>
+      <path d="M12 15v5"/>
+    </svg>
+    <span class="pinned-sticky-title" id="pinnedStickyTitle"></span>
+  </div>
+
+
+<div class="thread-cards" id="threadCardsContainer"></div>
+
+<!-- Empty state — shown when the user has no threads yet -->
+<div class="empty-list" id="emptyListView" hidden>
+  <div class="empty-list-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M7 4h10a2 2 0 0 1 2 2v14l-7-4-7 4V6a2 2 0 0 1 2-2z"/>
+    </svg>
+  </div>
+  <h2 class="empty-list-title">Nothing preserved yet.</h2>
+  <p class="empty-list-sub">
+    Whatever you receive — a word, a question, an understanding.<br>
+    A sentence is enough to begin.
+  </p>
+  <button class="empty-list-cta" id="emptyListCta">
+    <span class="arr">+</span>
+    <span>Preserve</span>
+  </button>
+  
+<p class="quiet-note">Your preservations stay safe, private and secured.</p>
+
+<p class="version-note">
+  This is
+  <button type="button" class="version-note-link" id="versionAboutLinkEmpty">
+    Anchored version 0.0.1
+  </button>
+  — your feedback would be greatly appreciated.
+  <button type="button" class="version-note-link" id="versionFeedbackLinkEmpty">
+    Share feedback
+  </button>
+</p>
+
+</div>
+
+
+<p class="quiet-note">Your preservations stay safe, private and secured.</p>
+
+<p class="version-note">
+  This is
+  <button type="button" class="version-note-link" id="versionAboutLink">
+    Anchored version 0.0.1
+  </button>
+  — your feedback would be greatly appreciated.
+  <button type="button" class="version-note-link" id="versionFeedbackLink">
+    Share feedback
+  </button>
+</p>
+
+
+
+</section>
+
+<!-- ===== VIEW 2: NEW QUESTION ===== -->
+<section id="newThreadView" hidden>
+
+  <h1 class="new-thread-title" style="display:none">Preserve</h1>
+<textarea
+  class="new-thread-input"
+  id="newThreadInput"
+  rows="1"
+  placeholder="What has been given to you?"
+  autocomplete="off"
+  spellcheck="false"></textarea>
+  <p class="new-thread-hint">
+    Whatever you received — a word, a question, an understanding.
+    A sentence is enough to preserve it.
+  </p>
+  <button class="new-thread-create" id="createThreadSubmit" disabled>
+    <span>Preserve</span>
+    <span>→</span>
+  </button>
+  
+  
+  <p class="quiet-note">Your preservations stay safe, private and secured.</p>
+</section>
+
+<!-- ===== VIEW 3: QUESTION (reading) ===== -->
+<section id="threadView" hidden>
+
+<div class="title-sticky" id="titleSticky">
+  <div class="page-heading title-row">
+    <h1 class="thread-title" id="threadTitle"
+    contenteditable="true" spellcheck="false"
+    role="textbox" aria-label="Question"></h1>
+  </div>
+</div>
+
+<div id="readingContainer">
+  <!-- ...rest unchanged -->
+<div id="passagesPanel">
+<div class="act-caption-wrap">
+<div class="act-caption">
+<div class="act-name">
+<span class="dot"></span>
+<span id="actCountIndicator">0 stories</span>
+</div>
+<span class="translation" id="translationLabel">—</span>
+</div>
+</div>
+
+<!-- Empty question state -->
+<div class="empty-thread" id="emptyThreadState" hidden>
+<h3>No story yet.</h3>
+<p>
+Curate Scripture that speaks to this.
+</p>
+<button class="empty-add-btn" id="emptyAddStoryBtn">+ Add story</button>
+</div>
+
+<!-- Reading view -->
+<article class="passage" id="passage" hidden>
+<div class="ref-row">
+<button class="back-btn" id="backBtn" hidden aria-label="Previous story">←</button>
+<div class="passage-ref" id="passageRef"></div>
+<button class="story-menu-btn" id="storyMenuBtn" aria-haspopup="true" aria-expanded="false" aria-label="Story options">
+<span class="dots"><i></i><i></i><i></i></span>
+</button>
+<div class="story-menu" id="storyMenu" role="menu">
+  <button id="menuAddStory" role="menuitem">
+    <span class="mi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add story</span>
+    </span>
+  </button>
+  <button id="menuDeleteStory" class="danger" role="menuitem">
+    <span class="mi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M10 11v6M14 11v6"/></svg>
+      <span>Delete story</span>
+    </span>
+  </button>
+</div>
+</div>
+
+<div class="passage-body" id="passageBody"></div>
+</article>
+
+<div class="continue-wrap" id="continueWrap" hidden>
+<button class="continue-btn" id="continueBtn">
+<span id="continueLabel">Continue</span>
+<span class="arr">→</span>
+</button>
+<span class="continue-hint" id="continueHint"></span>
+</div>
+
+<!-- Quiet ending -->
+<div class="thread-end" id="threadEnd" hidden>
+<div class="k">
+Your question
+</div>
+<p class="question" id="threadEndQuestion"></p>
+<button class="restart" id="threadRestart">
+<span class="arr">↺</span>
+<span>Read again</span>
+</button>
+</div>
+</div><!-- /passagesPanel -->
+<!-- Inline reflections: swaps with passages inside the question -->
+<div class="reflect-layer" id="reflectLayer" hidden>
+  <button class="reflect-back" id="reflectBack" hidden aria-label="Back to passages">←</button>
+
+  <div class="reflect-scroll" id="reflectScroll">
+    <div class="reflect-inner" id="reflectInner"></div>
+    <div class="reflect-empty" id="reflectEmpty" hidden>
+      Nothing yet. Write what you're seeing.
+    </div>
+  </div>
+
+  <div class="reflect-format-panel" id="reflectFormatPanel" hidden>
+  <div class="reflect-slider-row">
+    <input type="range" class="reflect-slider" id="reflectSlider"
+           min="16" max="26" step="1" value="19"
+           aria-label="Font size">
+  </div>
+  <div class="reflect-format-bar">
+  <button class="fmt-btn" id="fmtBold" aria-label="Bold"><strong>B</strong></button>
+  <button class="fmt-btn" id="fmtItalic" aria-label="Italic"><em>I</em></button>
+  <button class="fmt-btn" id="fmtUnderline" aria-label="Underline"><u>U</u></button>
+
+<div class="fmt-menu-wrap">
+  <button class="fmt-menu-btn" id="fmtMenuBtn" aria-label="More options">
+    <span class="dots"><i></i><i></i><i></i></span>
+  </button>
+<div class="fmt-menu" id="fmtMenu" role="menu">
+  <button id="fmtDelete" class="danger" role="menuitem">
+    <span class="mi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M10 11v6M14 11v6"/></svg>
+      <span>Delete</span>
+    </span>
+  </button>
+</div>
+</div>
+</div>
+</div>
+
+  <div class="reflect-composer" id="reflectComposer">
+    <textarea class="reflect-input" id="reflectInput"
+      rows="1"
+      placeholder="Add a reflection…"
+      autocomplete="off" spellcheck="true"></textarea>
+    <button class="reflect-send" id="reflectSend" aria-label="Send reflection" hidden>
+      <span>→</span>
+    </button>
+  </div>
+</div>
+
+
+</div>
+</section>
+</main>
+
+<!-- ===== Add story modal (will be replaced in a later step) ===== -->
+<!-- ===== Add story overlay ===== -->
+<div class="pick" id="addStoryOverlay" aria-hidden="true">
+<div class="pick-bar">
+<button class="pick-back" id="pickBack">
+<span class="arr">←</span>
+<span id="pickBackLabel">Back</span>
+</button>
+<div class="pick-title" id="pickTitle">
+Add story
+</div>
+<div class="pick-spacer"></div>
+</div>
+
+<div class="pick-body" id="pickBody">
+<div class="pick-inner" id="pickInner"></div>
+</div>
+</div>
+
+
+<!-- ===== Delete Question confirm ===== -->
+<div class="confirm-overlay" id="confirmDeleteModal" hidden>
+<div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+  <h3 id="confirmDeleteTitle">Delete this preservation?</h3>
+  <p>
+    All stories and reflections held in this preservation would be lost.
+  </p>
+  <div class="confirm-actions">
+    <button class="confirm-cancel" id="confirmDeleteCancel">Cancel</button>
+    <button class="confirm-delete" id="confirmDeleteOk">Delete</button>
+  </div>
+</div>
+</div>
+
+<div class="confirm-overlay" id="confirmSignOutModal" hidden>
+  <div class="confirm-card">
+    <h3>Log out?</h3>
+    <p>Logging out won't delete any data. You can log in to your account anytime.</p>
+    <div class="confirm-actions">
+      <button class="confirm-cancel" id="confirmSignOutCancel">Cancel</button>
+      <button class="confirm-delete" id="confirmSignOutOk">Log out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Restore from cloud (full-screen) ===== -->
+<div class="restore-screen" id="restoreModal" hidden>
+  <div class="restore-inner" role="dialog" aria-modal="true" aria-labelledby="restoreTitle">
+
+    <!-- Big halo icon -->
+    <div class="restore-icon-wrap" aria-hidden="true">
+      <div class="restore-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M7 18a5 5 0 0 1-.9-9.9A6 6 0 0 1 17.7 9.5 4.5 4.5 0 0 1 17.5 18"/>
+          <path d="M12 12.5v6.5"/>
+          <path d="M8.8 15.7 12 18.9l3.2-3.2"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="restore-title" id="restoreTitle">Restore your reflections?</h1>
+
+    <p class="restore-body" id="restoreBody">
+      We found <strong id="restoreCount">0</strong> threads backed up to your account.
+      Bring them onto this device?
+    </p>
+
+    <!-- Idle actions -->
+    <div class="restore-actions" id="restoreActions">
+      <button class="restore-btn restore-btn-primary" id="restoreConfirmBtn">
+        <span>Restore</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </button>
+      <button class="restore-btn restore-btn-ghost" id="restoreSkipBtn">
+        Skip for now
+      </button>
+    </div>
+
+    <!-- Loading state -->
+    <div class="restore-loading" id="restoreLoading" hidden>
+      <div class="restore-spinner" aria-hidden="true"></div>
+      <p class="restore-loading-text" id="restoreLoadingText">Restoring…</p>
+    </div>
+
+    <!-- Error state -->
+    <div class="restore-error" id="restoreError" hidden></div>
+
+  </div>
+</div>
+
+<!-- ===== Auth layer ===== -->
+<div class="auth-overlay" id="authModal" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="auth-close" id="authClose" aria-label="Close">✕</button>
+
+    <h2 class="auth-title" id="authTitle">Sign in to back up</h2>
+    <p class="auth-sub">Your reflections will be safely kept in the cloud.</p>
+
+    <button class="auth-google" id="authGoogleBtn" onclick="handleContinueWithGoogle()">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.08-1.92 3.27-4.74 3.27-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.05l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </button>
+
+    <div class="auth-error" id="authError" hidden></div>
+
+    <p class="auth-terms">By continuing, you agree to keep your reflections safe with us.</p>
+  </div>
+</div>
+
+<!-- ===== Move to category sheet ===== -->
+<div class="cat-sheet-backdrop" id="catSheetBackdrop" hidden></div>
+<div class="cat-sheet" id="catSheet" role="dialog" aria-modal="true" aria-labelledby="catSheetTitle" aria-hidden="true">
+  <div class="cat-sheet-handle" aria-hidden="true"></div>
+
+  <div class="cat-sheet-head">
+    <h3 class="cat-sheet-title" id="catSheetTitle">Move to category</h3>
+    <button class="cat-sheet-close" id="catSheetClose" aria-label="Close">✕</button>
+  </div>
+
+  <div class="cat-sheet-body" id="catSheetBody">
+    <!-- Existing categories render here -->
+  </div>
+
+  <div class="cat-sheet-foot">
+    <input type="text" class="cat-new-input" id="catNewInput"
+      placeholder="New category…" autocomplete="off" spellcheck="false">
+    <button class="cat-new-btn" id="catNewBtn" disabled>Add</button>
+  </div>
+</div>
+
+
+<div class="read-progress" id="readProgress" aria-hidden="true">
+<div class="fill" id="readProgressFill"></div>
+</div>
+
+<button class="fab" id="newThreadFab" hidden aria-label="Preserve">
+  <span class="fab-plus" aria-hidden="true">+</span>
+  Preserve
+</button>
+
+
+
+<div class="reading-floats" id="readingFloats" hidden>
+<button class="float-reflect" id="openReflectionsBtn" aria-label="Show reflections">
+  <svg class="float-icon float-icon-lines" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 7h16M4 12h16M4 17h10"/>
+  </svg>
+  <svg class="float-icon float-icon-message" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 5h16v11H8l-4 4z"/>
+  </svg>
+  <span id="floatReflectLabel">Reflections</span>
+</button>
+</div>
+
+<div class="saved-hint" id="savedHint" aria-hidden="true">
+Saved
+</div>
+
+<div class="swipe-hint" id="swipeHint" aria-hidden="true">
+<svg viewBox="0 0 24 24">
+  <path d="M8 6l6 6-6 6"/>
+  <path d="M14 6l6 6-6 6"/>
+</svg>
+</div>
+
+</div>
+
+
+<div id="backupSheet" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:flex-end; justify-content:center;">
+  <div style="background:white; width:100%; max-width:420px; border-radius:20px 20px 0 0; padding:24px; text-align:center;">
+    <h3 style="margin:0 0 8px;">Back up to Cloud</h3>
+    <p id="backupSheetText" style="color:#666; font-size:14px; margin:0 0 20px;">Save your data safely to your Google account.</p>
+
+    <div id="backupSheetMain">
+      <button onclick="handleContinueWithGoogle()" style="width:100%; padding:14px; border:1px solid #ddd; border-radius:12px; background:white; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px;">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20"> Continue with Google
+      </button>
+      <button onclick="closeBackupSheet()" style="margin-top:12px; border:none; background:none; color:#666;">Cancel</button>
+    </div>
+
+    <div id="backupSheetLoading" style="display:none; padding:20px 0;">
+      <div style="width:32px; height:32px; border:3px solid #eee; border-top:3px solid #000; border-radius:50%; margin:0 auto; animation:spin 1s linear infinite;"></div>
+      <p style="margin-top:12px; color:#666;">Opening Google sign-in...</p>
+    </div>
+  </div>
+</div>
+
+<!-- OFFLINE ALERT MODAL -->
+<div id="offlineModal" class="offline-modal hidden">
+  <div class="offline-card">
+    <div class="offline-icon">
+      <!-- Large WiFi Off Icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+        <path d="M5 12.55a10.94 10.94 0 0 1 5-4.55"></path>
+        <path d="M10.35 8.55a5 5 0 0 1 3.3 0"></path>
+        <path d="M7.5 16.5a5 5 0 0 1 9 0"></path>
+        <line x1="12" y1="20" x2="12.01" y2="20"></line>
+      </svg>
+    </div>
+    <h3>No internet connectivity</h3>
+    <p>Please check your connection and try again. Your notes are safe on this device.</p>
+    <button id="offlineRetryBtn" class="offline-btn">Try Again</button>
+    <button id="offlineCloseBtn" class="offline-btn-secondary">Close</button>
+  </div>
+</div>
+
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+
+<!-- ===== Appbar dropdown menu ===== -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<div class="menu" id="appMenu" role="menu" aria-hidden="true">
+  
+  <button id="menuBackupBtn" class="menu-item" role="menuitem">
+  <span class="menu-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 3v12"/>
+      <path d="M7 10l5 5 5-5"/>
+      <path d="M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+    </svg>
+  </span>
+  <span class="menu-label">Back up to cloud</span>
+  <span class="menu-badge" id="menuBackupBadge" hidden></span>
+</button>
+  
+  <button class="menu-item" id="menuRestoreBtn" role="menuitem">
+    <span class="menu-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M7 18a5 5 0 0 1-.9-9.9A6 6 0 0 1 17.7 9.5 4.5 4.5 0 0 1 17.5 18"/>
+        <path d="M12 12v7"/>
+        <path d="M8.5 15.5 12 19l3.5-3.5"/>
+      </svg>
+    </span>
+    <span>Restore from cloud</span>
+  </button>
+  
+  <button class="menu-item" id="menuHelpBtn" role="menuitem">
+  <span class="menu-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/>
+      <circle cx="12" cy="16.5" r="0.6" fill="currentColor" stroke="none"/>
+    </svg>
+  </span>
+  <span>About &amp; Feedback</span>
+</button>
+
+<div class="menu-divider" id="menuDivider"></div>
+
+<button class="menu-profile" id="menuProfile" role="menuitem" hidden>
+  
+  <div class="menu-profile-text">
+    <div class="menu-profile-name" id="menuProfileName">—</div>
+  </div>
+  <span class="menu-profile-signout" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <path d="M16 17l5-5-5-5"/>
+      <path d="M21 12H10"/>
+    </svg>
+  </span>
+</button>
+  
+  
+
+  
+</div>
+
+<!-- ===== Help & Feedback — full-screen layer with sub-views ===== -->
+<!-- ===== Help & Feedback — full-screen layer with sub-views ===== -->
+<div class="help-layer" id="helpModal" hidden>
+  <!-- Root: Help & Feedback -->
+  <section class="help-view is-active" data-view="root">
+    <header class="help-topbar">
+      <button class="help-back" data-back="close" type="button" aria-label="Back">←</button>
+      <h1 class="help-title">Help &amp; Feedback</h1>
+      
+    </header>
+
+    <div class="help-scroll">
+      <div class="help-inner">
+<div class="help-menu">
+  <button class="help-menu-item" data-nav="about" type="button">
+    <span class="help-menu-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8h.01"/>
+        <path d="M11 12h1v4h1"/>
+      </svg>
+    </span>
+    <span class="help-menu-text">
+      <span class="help-menu-label">About Anchored</span>
+      <span class="help-menu-sub">Our mission…</span>
+    </span>
+    <span class="help-menu-chevron" aria-hidden="true">›</span>
+  </button>
+
+  <button class="help-menu-item" data-nav="feedback" type="button">
+    <span class="help-menu-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5h16v11H8l-4 4z"/>
+      </svg>
+    </span>
+    <span class="help-menu-text">
+      <span class="help-menu-label">Send Feedback</span>
+      <span class="help-menu-sub">Feedback? Send an email…</span>
+    </span>
+    <span class="help-menu-chevron" aria-hidden="true">›</span>
+  </button>
+
+  <button class="help-menu-item" data-nav="info" type="button">
+    <span class="help-menu-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v6"/>
+        <path d="M12 7h.01"/>
+      </svg>
+    </span>
+    <span class="help-menu-text">
+      <span class="help-menu-label">App Info</span>
+    </span>
+    <span class="help-menu-chevron" aria-hidden="true">›</span>
+  </button>
+  
+  <p class="quiet-note">Your preservations stay safe, private and secured.</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Anchored -->
+  <section class="help-view" data-view="about">
+    <header class="help-topbar">
+      <button class="help-back" data-back="root" type="button" aria-label="Back">←</button>
+      <h1 class="help-title">About Anchored</h1>
+      
+    </header>
+
+    <div class="help-scroll">
+      <div class="help-inner">
+        <p class="help-para">
+          We aim to provide a place where those who work with God can preserve what they received from Him,
+          come back to what they have preserved, stay focused and live from the understanding God has given them.
+        </p>
+
+        <p class="help-prompt">We would love to get feedback from you…</p>
+        <button class="help-link" data-nav="feedback" type="button">Send Feedback</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Send Feedback -->
+  <section class="help-view" data-view="feedback">
+    <header class="help-topbar">
+      <button class="help-back" data-back="root" type="button" aria-label="Back">←</button>
+      <h1 class="help-title">Send Feedback</h1>
+      
+    </header>
+
+    <div class="help-scroll">
+      <div class="help-inner">
+        <p class="help-hint">
+          Share your feedback with our team. Help make Anchored better.
+        </p>
+        <textarea
+          class="help-textarea"
+          id="helpFeedbackText"
+          placeholder="Your feedback…"
+          rows="8"
+          spellcheck="true"></textarea>
+
+<div class="help-feedback-actions">
+  <button class="help-primary-btn" id="helpFeedbackSend" type="button" disabled>
+    Send Email
+  </button>
+
+  <button class="help-whatsapp-btn" id="helpWhatsAppBtn" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .18 5.32.18 11.86c0 2.09.55 4.13 1.6 5.93L0 24l6.37-1.67a11.82 11.82 0 0 0 5.68 1.45h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.4-8.44ZM12.06 21.7h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.78.99 1-3.69-.24-.38a9.83 9.83 0 0 1-1.5-5.18c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.11 1.03 6.97 2.9a9.8 9.8 0 0 1 2.89 6.98c0 5.44-4.43 9.87-9.83 9.87Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.85 1.21 3.05.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+    <span>Message on WhatsApp</span>
+  </button>
+
+  <div class="help-feedback-status" id="helpFeedbackStatus" hidden></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Info -->
+  <section class="help-view" data-view="info">
+    <header class="help-topbar">
+      <button class="help-back" data-back="root" type="button" aria-label="Back">←</button>
+      <h1 class="help-title">App Info</h1>
+    
+    </header>
+
+    <div class="help-scroll">
+      <div class="help-inner help-inner--center">
+  <div class="help-logo" aria-hidden="true">
+    <div class="help-logo-mark"></div>
+  </div>
+  <h2 class="help-app-name">Anchored</h2>
+  <p class="help-version">Version: 0.0.1</p>
+
+  <p class="quiet-note">Your preservations stay safe, private and secured.</p>
+</div>
+    </div>
+  </section>
+</div>
+
+
+<script>
+function openBackupSheet() {
+  const sheet = document.getElementById('backupSheet');
+  sheet.style.display = 'flex';
+  document.getElementById('backupSheetMain').style.display = 'block';
+  document.getElementById('backupSheetLoading').style.display = 'none';
+
+  // Offline? Show panel, but don't try Google
+  if (!navigator.onLine) {
+    document.getElementById('backupSheetText').textContent = 'You are offline. Connect to the internet to back up to Google.';
+    return;
+  }
+
+  document.getElementById('backupSheetText').textContent = 'Save your data safely to your Google account.';
+}
+
+function closeBackupSheet() {
+  document.getElementById('backupSheet').style.display = 'none';
+}
+
+async function handleContinueWithGoogle() {
+  if (!window.firebaseReady) {
+    document.getElementById('backupSheetText').textContent = 'Still connecting... try again in a second.';
+    return;
+  }
+  
+  // In handleContinueWithGoogle, before showing loading:
+const cancelBtn = document.querySelector('#backupSheetMain button[onclick*="closeBackupSheet"]');
+if (cancelBtn) cancelBtn.disabled = true;
+
+// In catch and after success:
+if (cancelBtn) cancelBtn.disabled = false;
+
+  // Show loading state
+  const main = document.getElementById('backupSheetMain');
+  const loading = document.getElementById('backupSheetLoading');
+  if (main) main.style.display = 'none';
+  if (loading) loading.style.display = 'block';
+
+  try {
+    const user = await window.startGoogleSignIn();
+    console.log('Signed in as:', user.email);
+
+    // Close the sheet immediately on success
+    closeBackupSheet();
+
+    // Restore the sheet's main/loading state for next open
+    if (main) main.style.display = 'block';
+    if (loading) loading.style.display = 'none';
+
+    // If the backup was pending, trigger it now
+    if (localStorage.getItem('anchored.pendingCloudBackup') === '1') {
+      localStorage.removeItem('anchored.pendingCloudBackup');
+      if (typeof window.startBackupAnimation === 'function') {
+        window.startBackupAnimation();
+      }
+    }
+  } catch (e) {
+    console.log('Popup error code:', e.code);
+    if (main) main.style.display = 'block';
+    if (loading) loading.style.display = 'none';
+
+    if (e.code === 'auth/popup-blocked') {
+      document.getElementById('backupSheetText').textContent = 'Popup was blocked. Please allow popups for localhost and try again.';
+    } else if (e.code === 'auth/popup-closed-by-user') {
+      document.getElementById('backupSheetText').textContent = 'Popup closed. Tap Continue again.';
+    } else {
+      document.getElementById('backupSheetText').textContent = 'Sign-in failed: ' + e.message;
+    }
+  }
+}
+
+// Alias for old code in app.js - so the old button still works
+window.signInWithGoogle = handleContinueWithGoogle;
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp,
+  collection,
+  getDocs,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA21I-owcuas9TIvvIJLu-sIv63CswFGPc",
+  authDomain: "anchored-dc856.firebaseapp.com",
+  projectId: "anchored-dc856",
+  storageBucket: "anchored-dc856.firebasestorage.app",
+  messagingSenderId: "692654733789",
+  appId: "1:692654733789:web:484f59777e4903266b5e34",
+  measurementId: "G-DRQWD051ET"
+};
+
+let app, auth, db, googleProvider;
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+  // Persist login across page reloads (default is already local, but be explicit)
+  setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+  // ---- Expose everything on window for non-module scripts ----
+  window.firebaseReady = true;
+  window.firebaseAuth = auth;
+  window.firebaseDb = db;
+
+  // Auth
+  window.firebaseOnAuthStateChanged = onAuthStateChanged;
+  window.firebaseSignOut = signOut;
+
+  // Firestore
+  window.firebaseDoc = doc;
+  window.firebaseGetDoc = getDoc;
+  window.firebaseSetDoc = setDoc;
+  window.firebaseServerTimestamp = serverTimestamp;
+  window.firebaseCollection = collection;
+  window.firebaseGetDocs = getDocs;
+  window.firebaseQuery = query;
+  window.firebaseOrderBy = orderBy;
+
+  console.log('Firebase READY');
+
+  // Tell any waiting listeners (backup.js, app.js) we're up
+  window.dispatchEvent(new Event('firebase-ready'));
+} catch (e) {
+  console.error('Firebase FAILED:', e);
+  window.firebaseReady = false;
+}
+
+window.startGoogleSignIn = async () => {
+  const result = await signInWithPopup(auth, googleProvider);
+  console.log('Popup success:', result.user.email);
+  return result.user;
+};
+
+window.cloudSignOut = async () => {
+  await signOut(auth);
+};
+
+// Kept for compatibility with any old calls
+window.cloudSave = async (userId, data) => {
+  const ref = doc(db, 'users', userId);
+  await setDoc(ref, data, { merge: true });
+};
+</script>
+
+<script>
+function setupAuthListener() {
+  if (!window.firebaseOnAuthStateChanged || !window.firebaseAuth) {
+    console.log('Firebase not ready yet, waiting...');
+    return;
+  }
+
+  // Modular signature: onAuthStateChanged(auth, callback)
+  window.firebaseOnAuthStateChanged(window.firebaseAuth, (user) => {
+    if (user) {
+      console.log('Signed in:', user.email);
+      // if (window.cloudBackup) window.cloudBackup();
+    } else {
+      console.log('Not signed in');
+    }
+  });
+}
+
+if (window.firebaseReady) {
+  setupAuthListener();
+} else {
+  window.addEventListener('firebase-ready', setupAuthListener, { once: true });
+}
+</script>
+
+<script src="js/app.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/updates.js"></script>
+
+</body>
+</html>
+
+

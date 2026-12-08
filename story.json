@@ -1,0 +1,30 @@
+[
+  {
+    "act": "Creation",
+    "start": { "book": "Genesis", "chapter": 1 },
+    "end":   { "book": "Genesis", "chapter": 2 },
+    "theme": "Design & Order",
+    "narrative": "God creates a good, harmonious universe. He places humanity as His image-bearers to steward creation in direct fellowship with Him."
+  },
+  {
+    "act": "Fall",
+    "start": { "book": "Genesis", "chapter": 3 },
+    "end":   { "book": "Genesis", "chapter": 3 },
+    "theme": "Rebellion & Fracture",
+    "narrative": "Humanity chooses autonomy over divine rule. Spiritual death, cosmic brokenness, and banishment from Eden follow."
+  },
+  {
+    "act": "Redemption",
+    "start": { "book": "Genesis", "chapter": 4 },
+    "end":   { "book": "Malachi", "chapter": 4 },
+    "theme": "Promise & Preparation",
+    "narrative": "Immediately after the banishment, God sets His rescue plan in motion — working through covenants, prophets, and Israel to prepare the world for the Savior."
+  },
+  {
+    "act": "Restoration",
+    "start": { "book": "Matthew", "chapter": 1 },
+    "end":   { "book": "Revelation", "chapter": 22 },
+    "theme": "Inauguration & Consummation",
+    "narrative": "The arrival of Jesus marks the arrival of the Kingdom of God. Restoration begins with His life, death, resurrection, and the Church age, leading to the ultimate renewal of all things."
+  }
+]
